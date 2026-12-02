@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "spring-security-app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Все люди (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons"
+      }
+    },
+    {
+      "name": "0. Все люди без авторизации (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "2. По городу Moscow — без авторизации (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons/by-city?city=Moscow",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "3. Младше 30, по возрастанию (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons/by-age?age=30"
+      }
+    },
+    {
+      "name": "4. По имени и фамилии (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons/by-name-and-surname?name=Ivan&surname=Ivanov"
+      }
+    },
+    {
+      "name": "5. По имени и фамилии — нет такого (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/persons/by-name-and-surname?name=Nobody&surname=Nobody"
+      }
+    },
+    {
+      "name": "6. Добавить человека (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/persons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sergey\",\n  \"surname\": \"Volkov\",\n  \"age\": 28,\n  \"phoneNumber\": \"+79002223344\",\n  \"cityOfLiving\": \"Kazan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Добавить того же ещё раз (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/persons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sergey\",\n  \"surname\": \"Volkov\",\n  \"age\": 28,\n  \"phoneNumber\": \"+79002223344\",\n  \"cityOfLiving\": \"Kazan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Обновить город и телефон (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/persons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sergey\",\n  \"surname\": \"Volkov\",\n  \"age\": 28,\n  \"phoneNumber\": \"+79009998877\",\n  \"cityOfLiving\": \"Moscow\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Удалить человека (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:8080/persons?name=Sergey&surname=Volkov&age=28"
+      }
+    },
+    {
+      "name": "10. Удалить ещё раз (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:8080/persons?name=Sergey&surname=Volkov&age=28"
+      }
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "user",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "password",
+        "type": "string"
+      }
+    ]
+  }
+}

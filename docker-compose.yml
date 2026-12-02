@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: spring-security-app-db
+    environment:
+      POSTGRES_DB: netology_db
+      POSTGRES_USER: netology
+      POSTGRES_PASSWORD: netology
+    ports:
+
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netology -d netology_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
